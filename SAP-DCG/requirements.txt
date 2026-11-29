@@ -1,0 +1,29 @@
+# SAP-DCG dependencies (derived from imports in components/, orchestration/, run_pipeline.py)
+
+# --- Core (needed for the IDS model: components/final_ids_model.py) ---
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+joblib
+
+# --- Resampling (Component 1: intra_attack_resampler.py) ---
+imbalanced-learn
+duckdb
+
+# --- Generators (Component 2: ctgan_generator.py, tvae_generator.py) ---
+torch
+ctgan
+sdv
+
+# --- Tuning & plots (orchestration/pipeline_tuner.py) ---
+optuna
+matplotlib
+
+# --- Notebooks (notebooks/*.ipynb) ---
+seaborn
+jupyter
+
+# --- Report export (notebooks/filter_v1_vs_v2_test.ipynb) ---
+python-docx
