@@ -2,7 +2,7 @@
 
 # --- Core (needed for the IDS model: components/final_ids_model.py) ---
 numpy
-pandas
+pandas<3        # pandas 3 breaks ctgan_generator.inverse() (see README "Known version issues")
 scipy
 scikit-learn
 xgboost
