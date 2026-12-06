@@ -1,0 +1,40 @@
+>>> [DatasetSplitter] Clean & Deduplicate: 79,446 -> 79,446 rows (dropped 0 shortcut columns, 0 duplicates in 0.26s)
+================================================================================
+>>> [DatasetSplitter] Stratified Partitions Created (Seed=42):
+================================================================================
+      - Total Flows:    79,446
+      - Holdout Set:    15,890 (20.00%)
+      - Train Set:      44,488 (56.00%)
+      - Validation Set: 6,356 (8.00%)
+      - Test Set:       12,712 (16.00%)
+================================================================================
+
+[smote_10k] rows=121920 exact-overlap with our val=0.75 test=0.74
+  training on SMOTE data: {'samples': 121920, 'steps': 1500, 'batch_size': 500, 'pac': 10, 'elapsed_sec': 1325.5}
+{'cls': 'Shellcode', 'config': '0_trained_on_smote_10k', 'dup': 0.0, 'dcr_ratio': 32.230172499115305, 'enn': 0.00980392156862745, 'conf': 0.043009745564892635, 'f1_val_avg': np.float64(0.45656989848009094), 'f1_test_avg': np.float64(0.4155587128196568)}
+{'cls': 'Analysis', 'config': '0_trained_on_smote_10k', 'dup': 0.0, 'dcr_ratio': 34.562897276429744, 'enn': 0.006644518272425249, 'conf': 0.010991140642303433, 'f1_val_avg': np.float64(0.3831283473832306), 'f1_test_avg': np.float64(0.3796419098143236)}
+{'cls': 'Worms', 'config': '0_trained_on_smote_10k', 'dup': 0.0, 'dcr_ratio': 20.29346870584659, 'enn': 0.008849557522123894, 'conf': 0.003820058997050147, 'f1_val_avg': np.float64(0.8888888888888888), 'f1_test_avg': np.float64(0.6991869918699187)}
+[smotenc] rows=99758 exact-overlap with our val=0.00 test=0.00
+  training on SMOTE data: {'samples': 99758, 'steps': 1500, 'batch_size': 500, 'pac': 10, 'elapsed_sec': 1083.5}
+{'cls': 'Shellcode', 'config': '0_trained_on_smotenc', 'dup': 0.0, 'dcr_ratio': 34.55372229234453, 'enn': 0.05, 'conf': 0.05621437389770724, 'f1_val_avg': np.float64(0.460629906244141), 'f1_test_avg': np.float64(0.41770741806921025)}
+{'cls': 'Analysis', 'config': '0_trained_on_smotenc', 'dup': 0.0, 'dcr_ratio': 67.95137804659836, 'enn': 0.0, 'conf': 0.008310749774164407, 'f1_val_avg': np.float64(0.391691634565083), 'f1_test_avg': np.float64(0.3762923163365641)}
+{'cls': 'Worms', 'config': '0_trained_on_smotenc', 'dup': 0.0, 'dcr_ratio': 32.68035954374983, 'enn': 0.0, 'conf': 0.0023766546329723227, 'f1_val_avg': np.float64(0.8888888888888888), 'f1_test_avg': np.float64(0.6935337492909812)}
+      cls  f1_val_avg  f1_test_avg                 config  dup  dcr_ratio   enn
+ Analysis       0.383        0.380 0_trained_on_smote_10k  0.0     34.563 0.007
+ Analysis       0.392        0.376   0_trained_on_smotenc  0.0     67.951 0.000
+ Analysis       0.365        0.376        1_backbone_only  0.0     59.858 0.000
+ Analysis       0.387        0.387    2_scratch_per_class  0.0     10.728 0.040
+ Analysis       0.405        0.387    3_backbone_finetune  0.0     11.448 0.036
+ Analysis       0.372        0.392        no_augmentation  NaN        NaN   NaN
+Shellcode       0.457        0.416 0_trained_on_smote_10k  0.0     32.230 0.010
+Shellcode       0.461        0.418   0_trained_on_smotenc  0.0     34.554 0.050
+Shellcode       0.461        0.416        1_backbone_only  0.0     60.542 0.000
+Shellcode       0.457        0.422    2_scratch_per_class  0.0     37.666 0.100
+Shellcode       0.466        0.416    3_backbone_finetune  0.0     58.831 0.160
+Shellcode       0.448        0.418        no_augmentation  NaN        NaN   NaN
+    Worms       0.889        0.699 0_trained_on_smote_10k  0.0     20.293 0.009
+    Worms       0.889        0.694   0_trained_on_smotenc  0.0     32.680 0.000
+    Worms       0.873        0.688        1_backbone_only  0.0     33.892 0.000
+    Worms       0.889        0.699    2_scratch_per_class  0.0     16.409 0.052
+    Worms       0.889        0.672    3_backbone_finetune  0.0     32.086 0.000
+    Worms       0.889        0.677        no_augmentation  NaN        NaN   NaN

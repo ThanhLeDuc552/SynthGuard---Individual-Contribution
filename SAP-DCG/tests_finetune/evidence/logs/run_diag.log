@@ -1,0 +1,69 @@
+==========================================================================================
+A. DATASET SANITY
+==========================================================================================
+real_original: rows=79446 dup_rows(all cols)=0 dup_feature_rows=1171 label_conflicts(same features, diff Attack)=917 inf=6022 nan=6022 const_cols=[]
+smote_10k: rows=121920 dup_rows(all cols)=0 dup_feature_rows=0 label_conflicts(same features, diff Attack)=0 inf=0 nan=0 const_cols=[]
+smotenc: rows=99758 dup_rows(all cols)=2087 dup_feature_rows=2665 label_conflicts(same features, diff Attack)=498 inf=0 nan=0 const_cols=[]
+
+rule violation rate by dataset:
+                        real_original  smote_10k  smotenc
+negative_value                0.0000     0.0000   0.0000
+non_integer_count             0.0000     0.0000   0.3642
+nan_or_inf                    0.0758     0.0000   0.0000
+pkts0_bytes>0_in              0.0000     0.0000   0.0000
+pkts0_bytes>0_out             0.0000     0.0000   0.0000
+bytes<pkts_in                 0.0000     0.0000   0.0000
+shortest>longest_pkt          0.0000     0.0000   0.0000
+min_ip_len>max_ip_len         0.0000     0.0000   0.0000
+min_ttl>max_ttl               0.0000     0.0000   0.0000
+dur_in>flow_dur               0.0000     0.0000   0.0000
+tcp_flags_on_non_tcp          0.0000     0.0000   0.0000
+icmp_type_on_non_icmp         0.8784     0.9007   0.8780
+iat_min>max                   0.0000     0.0000   0.0000
+
+per-class diversity inside each dataset (unique ratio, within-set NN distance):
+       dataset       cls     n  unique_rows  nn_dist_median  frac_nn_dist_lt_0p05
+real_original Shellcode  1350        1.000           0.146                 0.074
+real_original  Analysis   981        1.000           0.148                 0.006
+real_original     Worms   112        1.000           0.266                 0.000
+    smote_10k Shellcode  9931        1.000           0.027                 0.690
+    smote_10k  Analysis 10000        1.000           0.020                 0.805
+    smote_10k     Worms  9748        1.000           0.005                 0.939
+      smotenc Shellcode 10000        0.999           0.033                 0.638
+      smotenc  Analysis 10000        1.000           0.068                 0.379
+      smotenc     Worms  1975        1.000           0.039                 0.577
+
+==========================================================================================
+B. GENERATOR OUTPUT: MODE COLLAPSE + VALIDITY
+==========================================================================================
+>>> [DatasetSplitter] Clean & Deduplicate: 79,446 -> 79,446 rows (dropped 0 shortcut columns, 0 duplicates in 0.16s)
+-- Shellcode: n_train=756
+-- Analysis: n_train=550
+-- Worms: n_train=63
+
+[Shellcode]
+                     source   n  unique_row_ratio  std_ratio_med  std_ratio_min  cols_const_in_syn  nn_ss_med  nn_rr_med  pct_syn_near_dup  coverage_of_real  code_tvd code_distinct  rule_viol_syn  rule_viol_real  cond_hit_rate
+backbone_real(conditional)   8               1.0           1.63           0.00                  2      7.706      0.179               0.0              0.00     0.582      3.5/25.9         0.1458          0.0783          0.003
+    smote_10k(conditional) 102               1.0           1.68           0.87                  0      5.542      0.179               0.0              0.00     0.483     19.6/25.9         0.2051          0.0783          0.019
+      smotenc(conditional) 300               1.0           1.55           0.75                  0      4.515      0.179               0.0              0.00     0.428     20.4/25.9         0.2911          0.0783          0.124
+         finetune_300@1e-4 300               1.0           1.60           0.51                  0      5.186      0.179               0.0              0.00     0.299     25.5/25.9         0.2025          0.0783          0.974
+               scratch_600 300               1.0           1.53           0.84                  0      6.177      0.179               0.0              0.00     0.210     18.2/25.9         0.1475          0.0783            NaN
+  REFERENCE real subsample 300               1.0           1.07           0.92                  0      0.246      0.179               0.0              0.96     0.059     19.0/25.9         0.0767          0.0783            NaN
+
+[Analysis]
+                     source   n  unique_row_ratio  std_ratio_med  std_ratio_min  cols_const_in_syn  nn_ss_med  nn_rr_med  pct_syn_near_dup  coverage_of_real  code_tvd code_distinct  rule_viol_syn  rule_viol_real  cond_hit_rate
+backbone_real(conditional)  17               1.0           6.51           0.63                  0      5.352      0.172               0.0             0.000     0.637       5.2/9.5         0.2059          0.0833          0.003
+    smote_10k(conditional) 301               1.0           6.53           1.18                  0      4.624      0.172               0.0             0.000     0.638      48.5/9.5         0.1924          0.0833          0.055
+      smotenc(conditional) 369               1.0           5.70           1.07                  0      3.967      0.172               0.0             0.000     0.625      30.5/9.5         0.2927          0.0833          0.083
+         finetune_300@1e-4 450               1.0           2.64           1.09                  0      2.011      0.172               0.0             0.000     0.217      31.7/9.5         0.1743          0.0833          0.966
+               scratch_600 450               1.0           1.38           0.00                  1      1.236      0.172               0.0             0.000     0.143      33.6/9.5         0.1289          0.0833            NaN
+  REFERENCE real subsample 450               1.0           1.01           0.84                  0      0.177      0.172               0.0             0.996     0.011       9.5/9.5         0.0833          0.0833            NaN
+
+[Worms]
+                     source   n  unique_row_ratio  std_ratio_med  std_ratio_min  cols_const_in_syn  nn_ss_med  nn_rr_med  pct_syn_near_dup  coverage_of_real  code_tvd code_distinct  rule_viol_syn  rule_viol_real  cond_hit_rate
+backbone_real(conditional)  41               1.0           1.47           0.27                  0      5.674      0.351               0.0             0.000     0.604       8.5/5.3         0.2053          0.0767          0.003
+    smote_10k(conditional) 565               1.0           1.81           0.41                  0      4.819      0.351               0.0             0.048     0.595      65.9/5.3         0.2056          0.0767          0.048
+      smotenc(conditional) 277               1.0           1.59           0.44                  0      4.642      0.351               0.0             0.159     0.561      21.5/5.3         0.3002          0.0767          0.015
+         finetune_300@1e-4 633               1.0           1.26           0.50                  0      3.922      0.351               0.0             0.730     0.241      39.5/5.3         0.1896          0.0767          0.054
+               scratch_600 937               1.0           1.18           0.80                  0      4.429      0.351               0.0             0.794     0.189      39.5/5.3         0.1193          0.0767            NaN
+  REFERENCE real subsample  63               1.0           1.00           1.00                  0      0.351      0.351               0.0             1.000     0.000       5.3/5.3         0.0767          0.0767            NaN

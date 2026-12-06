@@ -1,0 +1,14 @@
+,real_original,smote_10k,smotenc
+negative_value,0.0,0.0,0.0
+non_integer_count,0.0,0.0,0.36415124601535714
+nan_or_inf,0.07579991440727035,0.0,0.0
+pkts0_bytes>0_in,0.0,0.0,0.0
+pkts0_bytes>0_out,0.0,0.0,0.0
+bytes<pkts_in,0.0,0.0,0.0
+shortest>longest_pkt,0.0,0.0,0.0
+min_ip_len>max_ip_len,0.0,0.0,0.0
+min_ttl>max_ttl,0.0,0.0,0.0
+dur_in>flow_dur,0.0,0.0,0.0
+tcp_flags_on_non_tcp,0.0,0.0,0.0
+icmp_type_on_non_icmp,0.8783953880623316,0.9006971784776903,0.877984723029732
+iat_min>max,0.0,0.0,0.0

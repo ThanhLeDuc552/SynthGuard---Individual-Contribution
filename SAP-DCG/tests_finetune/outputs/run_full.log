@@ -1,0 +1,82 @@
+>>> [DatasetSplitter] Clean & Deduplicate: 79,446 -> 79,446 rows (dropped 0 shortcut columns, 0 duplicates in 0.23s)
+================================================================================
+>>> [DatasetSplitter] Stratified Partitions Created (Seed=42):
+================================================================================
+      - Total Flows:    79,446
+      - Holdout Set:    15,890 (20.00%)
+      - Train Set:      44,488 (56.00%)
+      - Validation Set: 6,356 (8.00%)
+      - Test Set:       12,712 (16.00%)
+================================================================================
+
+train counts:
+ Attack
+Exploits          18138
+Fuzzers           12088
+Reconnaissance     5338
+Generic            3408
+DoS                2408
+Backdoor           1739
+Shellcode           756
+Analysis            550
+Worms                63 
+rare classes: ['Shellcode', 'Analysis', 'Worms']
+backbone: {'samples': 44488, 'steps': 1500, 'batch_size': 500, 'pac': 10, 'elapsed_sec': 502.9}
+
+=== Shellcode: n_train=756 val=108 test=216 n_syn=300
+   ft steps= 100 lr=2e-05 freeze=False f1v=0.446 conf=0.07 enn=0.00 dup=0.000 dcr_ratio=68.95 adm=True
+   ft steps= 100 lr=2e-05 freeze=True  f1v=0.434 conf=0.07 enn=0.00 dup=0.000 dcr_ratio=63.74 adm=True
+   ft steps= 100 lr=1e-04 freeze=False f1v=0.473 conf=0.12 enn=0.03 dup=0.000 dcr_ratio=58.63 adm=True
+   ft steps= 100 lr=1e-04 freeze=True  f1v=0.436 conf=0.06 enn=0.00 dup=0.000 dcr_ratio=66.29 adm=True
+   ft steps= 300 lr=2e-05 freeze=False f1v=0.462 conf=0.10 enn=0.03 dup=0.000 dcr_ratio=61.86 adm=True
+   ft steps= 300 lr=2e-05 freeze=True  f1v=0.452 conf=0.05 enn=0.11 dup=0.000 dcr_ratio=65.22 adm=True
+   ft steps= 300 lr=1e-04 freeze=False f1v=0.468 conf=0.11 enn=0.08 dup=0.000 dcr_ratio=58.56 adm=True
+   ft steps= 300 lr=1e-04 freeze=True  f1v=0.452 conf=0.06 enn=0.03 dup=0.000 dcr_ratio=59.78 adm=True
+   ft steps= 800 lr=2e-05 freeze=False f1v=0.468 conf=0.13 enn=0.06 dup=0.000 dcr_ratio=56.89 adm=True
+   ft steps= 800 lr=2e-05 freeze=True  f1v=0.460 conf=0.07 enn=0.05 dup=0.000 dcr_ratio=62.81 adm=True
+   ft steps= 800 lr=1e-04 freeze=False f1v=0.449 conf=0.10 enn=0.09 dup=0.000 dcr_ratio=25.69 adm=True
+   ft steps= 800 lr=1e-04 freeze=True  f1v=0.466 conf=0.10 enn=0.16 dup=0.000 dcr_ratio=58.83 adm=True
+   selected: {'steps': 800, 'lr': 0.0001, 'freeze_early': True}
+
+=== Analysis: n_train=550 val=78 test=157 n_syn=450
+   ft steps= 100 lr=2e-05 freeze=False f1v=0.346 conf=0.02 enn=0.00 dup=0.000 dcr_ratio=65.40 adm=True
+   ft steps= 100 lr=2e-05 freeze=True  f1v=0.347 conf=0.01 enn=0.00 dup=0.000 dcr_ratio=70.09 adm=True
+   ft steps= 100 lr=1e-04 freeze=False f1v=0.359 conf=0.04 enn=0.02 dup=0.000 dcr_ratio=57.94 adm=True
+   ft steps= 100 lr=1e-04 freeze=True  f1v=0.370 conf=0.02 enn=0.00 dup=0.000 dcr_ratio=62.96 adm=True
+   ft steps= 300 lr=2e-05 freeze=False f1v=0.362 conf=0.03 enn=0.00 dup=0.000 dcr_ratio=60.31 adm=True
+   ft steps= 300 lr=2e-05 freeze=True  f1v=0.402 conf=0.01 enn=0.00 dup=0.000 dcr_ratio=70.85 adm=True
+   ft steps= 300 lr=1e-04 freeze=False f1v=0.369 conf=0.07 enn=0.05 dup=0.000 dcr_ratio=53.78 adm=True
+   ft steps= 300 lr=1e-04 freeze=True  f1v=0.368 conf=0.02 enn=0.00 dup=0.000 dcr_ratio=59.05 adm=True
+   ft steps= 800 lr=2e-05 freeze=False f1v=0.359 conf=0.06 enn=0.04 dup=0.000 dcr_ratio=55.02 adm=True
+   ft steps= 800 lr=2e-05 freeze=True  f1v=0.412 conf=0.01 enn=0.00 dup=0.000 dcr_ratio=61.46 adm=True
+   ft steps= 800 lr=1e-04 freeze=False f1v=0.429 conf=0.07 enn=0.04 dup=0.000 dcr_ratio=11.45 adm=True
+   ft steps= 800 lr=1e-04 freeze=True  f1v=0.388 conf=0.04 enn=0.01 dup=0.000 dcr_ratio=23.90 adm=True
+   selected: {'steps': 800, 'lr': 0.0001, 'freeze_early': False}
+
+=== Worms: n_train=63 val=9 test=18 n_syn=937
+   ft steps= 100 lr=2e-05 freeze=False f1v=0.824 conf=0.00 enn=0.00 dup=0.000 dcr_ratio=33.26 adm=True
+   ft steps= 100 lr=2e-05 freeze=True  f1v=0.889 conf=0.00 enn=0.00 dup=0.000 dcr_ratio=32.65 adm=True
+   ft steps= 100 lr=1e-04 freeze=False f1v=0.750 conf=0.01 enn=0.00 dup=0.000 dcr_ratio=32.28 adm=True
+   ft steps= 100 lr=1e-04 freeze=True  f1v=0.889 conf=0.00 enn=0.00 dup=0.000 dcr_ratio=34.62 adm=True
+   ft steps= 300 lr=2e-05 freeze=False f1v=0.889 conf=0.00 enn=0.00 dup=0.000 dcr_ratio=33.31 adm=True
+   ft steps= 300 lr=2e-05 freeze=True  f1v=0.778 conf=0.00 enn=0.00 dup=0.000 dcr_ratio=33.47 adm=True
+   ft steps= 300 lr=1e-04 freeze=False f1v=0.824 conf=0.03 enn=0.04 dup=0.000 dcr_ratio=31.21 adm=True
+   ft steps= 300 lr=1e-04 freeze=True  f1v=0.889 conf=0.01 enn=0.00 dup=0.000 dcr_ratio=32.09 adm=True
+   ft steps= 800 lr=2e-05 freeze=False f1v=0.824 conf=0.03 enn=0.00 dup=0.000 dcr_ratio=31.57 adm=True
+   ft steps= 800 lr=2e-05 freeze=True  f1v=0.889 conf=0.01 enn=0.00 dup=0.000 dcr_ratio=34.81 adm=True
+   ft steps= 800 lr=1e-04 freeze=False f1v=0.842 conf=0.03 enn=0.03 dup=0.000 dcr_ratio=16.65 adm=True
+   ft steps= 800 lr=1e-04 freeze=True  f1v=0.889 conf=0.00 enn=0.00 dup=0.000 dcr_ratio=30.99 adm=True
+   selected: {'steps': 300, 'lr': 0.0001, 'freeze_early': True}
+
+      cls              config  f1_val_base  f1_val_avg  f1_test_base  f1_test_avg  dup  dcr_ratio   enn  admissible
+Shellcode     1_backbone_only        0.448       0.461         0.418        0.416  0.0     60.542 0.000        True
+Shellcode 2_scratch_per_class        0.448       0.457         0.418        0.422  0.0     37.666 0.100        True
+Shellcode 3_backbone_finetune        0.448       0.466         0.418        0.416  0.0     58.831 0.160        True
+ Analysis     1_backbone_only        0.372       0.365         0.392        0.376  0.0     59.858 0.000        True
+ Analysis 2_scratch_per_class        0.372       0.387         0.392        0.387  0.0     10.728 0.040        True
+ Analysis 3_backbone_finetune        0.372       0.405         0.392        0.387  0.0     11.448 0.036        True
+    Worms     1_backbone_only        0.889       0.873         0.677        0.688  0.0     33.892 0.000        True
+    Worms 2_scratch_per_class        0.889       0.889         0.677        0.699  0.0     16.409 0.052        True
+    Worms 3_backbone_finetune        0.889       0.889         0.677        0.672  0.0     32.086 0.000        True
+
+total 41457s ; saved to D:\Projects\Project A\SynthGuard-team\SAP-DCG\tests_finetune\outputs
